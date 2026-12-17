@@ -6,13 +6,14 @@ from prep import load_plant, daylight, FEATURES
 
 SEED = 42
 
-def fleet_model(df):
+def fleet_model(df: pd.DataFrame) -> HistGradientBoostingRegressor:
     """A 'healthy fleet' expectation: what an average inverter makes in this weather."""
     m = HistGradientBoostingRegressor(max_iter=400, random_state=SEED)
     m.fit(df[FEATURES].values, df["AC_POWER"].values)
     return m
 
-def rank(df, model, label):
+def rank(df: pd.DataFrame, model, label: str) -> pd.DataFrame:
+    """Shortfall of each inverter against what the weather says it should produce."""
     df = df.copy()
     df["EXPECTED"] = model.predict(df[FEATURES].values)
     df["RESIDUAL"] = df["AC_POWER"] - df["EXPECTED"]
@@ -28,7 +29,8 @@ def rank(df, model, label):
     out.index.name = f"inverter ({label})"
     return out
 
-def main():
+def main() -> None:
+    """Rank the inverters at both plants and flag those below the threshold."""
     p1, p2 = daylight(load_plant(1)), daylight(load_plant(2))
 
     # Within-plant: each inverter against its own fleet

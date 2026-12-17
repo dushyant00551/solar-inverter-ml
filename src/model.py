@@ -12,12 +12,14 @@ from prep import load_plant, daylight, FEATURES
 
 SEED = 42
 
-def sc(y, p):
+def sc(y, p) -> dict[str, float]:
+    """Mean absolute error, root mean squared error and R2 for one set of predictions."""
     return {"MAE": float(mean_absolute_error(y, p)),
             "RMSE": float(np.sqrt(mean_squared_error(y, p))),
             "R2": float(r2_score(y, p))}
 
-def models():
+def models() -> dict:
+    """The models compared, from a mean baseline up to tree ensembles."""
     return {
         "Mean baseline":      DummyRegressor(strategy="mean"),
         "Irradiation only":   make_pipeline(StandardScaler(), LinearRegression()),
@@ -26,11 +28,13 @@ def models():
         "Gradient boosting":  HistGradientBoostingRegressor(max_iter=400, random_state=SEED),
     }
 
-def fit_eval(mdl, Xtr, ytr, Xte, yte):
+def fit_eval(mdl, Xtr, ytr, Xte, yte) -> dict[str, float]:
+    """Fit on one split and score on another."""
     mdl.fit(Xtr, ytr)
     return sc(yte, mdl.predict(Xte))
 
-def main():
+def main() -> None:
+    """Score every model under all three validation schemes."""
     p1, p2 = daylight(load_plant(1)), daylight(load_plant(2))
     res = {}
 

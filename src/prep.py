@@ -4,7 +4,7 @@ import numpy as np, pandas as pd
 FEATURES = ["IRRADIATION", "AMBIENT_TEMPERATURE", "MODULE_TEMPERATURE",
             "TEMP_RISE", "TOD_SIN", "TOD_COS", "DAY_INDEX"]
 
-def _dt(s):
+def _dt(s: pd.Series) -> pd.Series:
     """The two plants use different date formats, so try both."""
     out = pd.to_datetime(s, format="%d-%m-%Y %H:%M", errors="coerce")
     bad = out.isna()
@@ -12,7 +12,8 @@ def _dt(s):
         out[bad] = pd.to_datetime(s[bad], errors="coerce")
     return out
 
-def load_plant(n, root="data"):
+def load_plant(n: int, root: str = "data") -> pd.DataFrame:
+    """Merge one plant's inverter readings with its weather sensors and add features."""
     gen = pd.read_csv(f"{root}/Plant_{n}_Generation_Data.csv")
     wth = pd.read_csv(f"{root}/Plant_{n}_Weather_Sensor_Data.csv")
     gen["DATE_TIME"] = _dt(gen["DATE_TIME"])
@@ -32,7 +33,7 @@ def load_plant(n, root="data"):
     df["DATE"] = df["DATE_TIME"].dt.date
     return df.dropna(subset=FEATURES + ["AC_POWER"]).reset_index(drop=True)
 
-def daylight(df, thresh=0.02):
+def daylight(df: pd.DataFrame, thresh: float = 0.02) -> pd.DataFrame:
     """Night rows are trivially zero and would inflate every score."""
     return df[df["IRRADIATION"] > thresh].reset_index(drop=True)
 

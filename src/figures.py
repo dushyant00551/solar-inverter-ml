@@ -9,7 +9,8 @@ C = {"p1": "#4C72B0", "p2": "#DD8452", "bad": "#C44E52", "ref": "#555555"}
 plt.rcParams.update({"figure.dpi": 150, "font.size": 9, "axes.grid": True,
                      "grid.alpha": 0.25, "axes.spines.top": False, "axes.spines.right": False})
 
-def main():
+def main() -> None:
+    """Write the four figures."""
     p1, p2 = daylight(load_plant(1)), daylight(load_plant(2))
     res = json.load(open("data/results.json"))
     r2tab = pd.read_csv("data/underperformance_plant2.csv", index_col=0)
