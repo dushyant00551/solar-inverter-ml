@@ -127,6 +127,11 @@ soiling or mild degradation than a fault.
 - No fault labels exist, so flagged inverters are candidates for inspection, not confirmed
   failures.
 
+## Walkthrough
+
+`notebooks/solar_inverter_walkthrough.ipynb` steps through the merge, all three validation schemes, why the cross-plant transfer
+fails and how that failure becomes the underperformance detector, with the output of each step visible.
+
 ## Reproducing
 
 ```bash
@@ -141,6 +146,7 @@ python src/figures.py
 ## Files
 
 ```
+notebooks/         a step-by-step walkthrough of the analysis
 src/prep.py               merge generation with weather, build features
 src/model.py              three validation schemes
 src/underperformance.py   per-inverter shortfall ranking
