@@ -4,6 +4,11 @@ Two solar plants in India, 34 days, 22 inverters each, readings every 15 minutes
 Two questions: **how much power should an inverter be making right now**, and
 **which inverters are not making it?**
 
+> **Result at a glance** — AC power is predicted to **R² 0.96** within a plant, but transfer
+> to a second plant collapses to **R² 0.10**. That collapse is the measurement: it traces to
+> a different irradiation–power response, and ranking inverters against a fleet model flags
+> **6 of 22** at the weaker plant, one of them dead for 17.5% of daylight.
+
 ## Data
 
 | | |
