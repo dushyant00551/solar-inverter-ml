@@ -41,6 +41,10 @@ Three validation schemes, each harder than the last.
 
 *(R² on held-out data. Best model's MAE: 31.8 kW random, 38.2 kW forward, 164 kW across plants.)*
 
+![Validation comparison](figures/02_validation.png)
+
+*The harder the test, the smaller the score.*
+
 ### What the three columns show
 
 **Random split flatters the models.** Readings 15 minutes apart are nearly identical, so a
@@ -58,6 +62,11 @@ five. Every model fails equally, which says the problem is the data, not the alg
 
 ### Why the transfer fails
 
+![Plants respond differently](figures/01_plants_differ.png)
+
+*The same irradiation produces substantially less power at Plant 2.*
+
+
 Fitting AC power against irradiation separately for each plant:
 
 - Plant 1: `AC = 1251 × irradiation + 34`
@@ -74,6 +83,10 @@ failure to transfer is the measurement of that.
 
 Train a "healthy fleet" model on all inverters at a plant, then ask each inverter how far
 it falls below what the weather says it should produce.
+
+![Inverter ranking](figures/03_inverter_ranking.png)
+
+*Six of 22 inverters at Plant 2 fall more than 5% below the fleet expectation.*
 
 **Plant 2, worst four of 22:**
 
@@ -94,6 +107,10 @@ a time — `figures/04_fault_day.png` shows one dropping from 730 kW to exactly 
 three and a half hours while the weather says it should be making 800. Plant 1's two are
 never offline; they simply run a little below their neighbours, which looks more like
 soiling or mild degradation than a fault.
+
+![One fault day](figures/04_fault_day.png)
+
+*The worst inverter drops to exactly zero for three and a half hours while the weather says it should be making 800 kW.*
 
 ## Limits
 
